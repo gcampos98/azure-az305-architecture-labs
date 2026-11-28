@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Funciones compartidas por los laboratorios 01B y 01C. No se ejecuta directamente.
+# Funciones compartidas por los laboratorios 01B, 01C y 02B. No se ejecuta directamente.
 # Antes de cargarlo, el laboratorio define: LAB_DIR, LAB_TAG y el arreglo STATE_VARS.
 # QUERY y PENDING los consumen los scripts que cargan este archivo.
 # shellcheck disable=SC2034

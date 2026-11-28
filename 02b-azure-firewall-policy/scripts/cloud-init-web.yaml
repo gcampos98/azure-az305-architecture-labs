@@ -1,0 +1,22 @@
+#cloud-config
+# Servidor web minimo con Python: no necesita descargar paquetes.
+write_files:
+  - path: /etc/systemd/system/az305-web.service
+    content: |
+      [Unit]
+      Description=Servidor web del laboratorio AZ-305
+      After=network.target
+
+      [Service]
+      Environment=PYTHONUNBUFFERED=1
+      ExecStart=/usr/bin/python3 -m http.server 80 --directory /srv/az305
+      Restart=always
+
+      [Install]
+      WantedBy=multi-user.target
+  - path: /srv/az305/index.html
+    content: |
+      __MARKER__
+runcmd:
+  - systemctl daemon-reload
+  - systemctl enable --now az305-web

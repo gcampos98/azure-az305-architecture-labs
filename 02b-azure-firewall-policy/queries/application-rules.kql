@@ -1,0 +1,7 @@
+// Decisiones de reglas de aplicación: qué política y qué regla decidió cada destino
+AZFWApplicationRule
+| where TimeGenerated > ago(6h)
+| where Fqdn in~ ("www.google.com", "www.wikipedia.org", "www.kernel.org", "api.ipify.org",
+    "testmaliciousdomain.eastus.cloudapp.azure.com")
+| summarize Eventos = count() by Fqdn, Action, Policy, RuleCollection, Rule
+| order by Fqdn asc, Action asc

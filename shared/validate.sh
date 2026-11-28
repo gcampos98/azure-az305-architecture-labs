@@ -20,6 +20,16 @@ for path in sys.argv[1:]:
         compile(source.read(), path, "exec")
 PY
 
+echo "=== cloud-init solo ASCII"
+# Azure CLI codifica --custom-data en Latin-1: una tilde invalida todo el archivo en la VM
+for f in */scripts/cloud-init*; do
+  [[ -e "$f" ]] || continue
+  if LC_ALL=C grep -nP '[^\x00-\x7F]' "$f"; then
+    echo "ERROR: $f contiene caracteres no ASCII" >&2
+    exit 1
+  fi
+done
+
 echo "=== ShellCheck"
 SC="$(command -v shellcheck || true)"
 if [[ -z "$SC" ]]; then

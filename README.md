@@ -16,6 +16,7 @@ Repositorio de laboratorios prácticos diseñados para validar decisiones de arq
 | **01B** | Continuidad Empresarial (BCDR) | [`01b-bcdr-asr-azure-backup`](./01b-bcdr-asr-azure-backup) | Azure Site Recovery, Azure Backup con retención a largo plazo, Storage GZRS | En validación |
 | **01C** | Continuidad Empresarial y Seguridad | [`01c-keyvault-backup-restore`](./01c-keyvault-backup-restore) | Azure Key Vault, RBAC, backup y restore entre regiones, Log Analytics | Completado |
 | **02** | Redes e Hibridez | [`02-networking-hybrid-privatelink`](./02-networking-hybrid-privatelink) | VNet Peering, Service Endpoints vs. Private Endpoints, Network Watcher | Planificado |
+| **02B** | Redes y Seguridad | [`02b-azure-firewall-policy`](./02b-azure-firewall-policy) | Azure Firewall Standard, Firewall Policy jerárquica, hub-spoke, DNAT, Threat Intelligence | Completado |
 | **03** | Integración de Datos | [`03-data-integration-adf-servicebus`](./03-data-integration-adf-servicebus) | Azure Data Factory, ADLS Gen2, Service Bus, Managed Identities | Planificado |
 
 ---
@@ -37,7 +38,7 @@ cd 01c-keyvault-backup-restore       # o el laboratorio que quieras ejecutar
 
 ## Estándares de Implementación y Gobernanza
 
-* **Automatización reproducible:** Cada laboratorio implementado separa aprovisionamiento (`01-deploy.sh`), pruebas (`02-test*.sh`) y destrucción ordenada (`03-cleanup.sh`). Las funciones comunes de 01B y 01C están en [`shared/`](./shared).
+* **Automatización reproducible:** Cada laboratorio implementado separa aprovisionamiento (`01-deploy.sh`), pruebas (`02-test*.sh`) y destrucción ordenada (`03-cleanup.sh`). Las funciones comunes de 01B, 01C y 02B están en [`shared/`](./shared).
 * **Ejecución:** todos los despliegues y pruebas se realizan desde Azure Cloud Shell (Bash).
 * **Calidad:** antes de publicar cambios, [`shared/validate.sh`](./shared/validate.sh) revisa la sintaxis y ejecuta ShellCheck desde Cloud Shell.
 * **Evidencia técnica sanitizada:** Se documentan salidas reales de consola y pruebas funcionales eliminando identificadores sensibles (`Subscription ID`, credenciales y secretos).

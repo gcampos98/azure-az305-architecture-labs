@@ -1,0 +1,6 @@
+// Consultas resueltas por el DNS proxy del firewall
+AZFWDnsQuery
+| where TimeGenerated > ago(6h)
+| where QueryName has_any ("google", "wikipedia", "kernel")
+| summarize Eventos = count() by QueryName, QueryType, ResponseCode
+| order by QueryName asc

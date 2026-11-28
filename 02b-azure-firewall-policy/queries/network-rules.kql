@@ -1,0 +1,6 @@
+// Tráfico este-oeste: HTTP permitido y SSH denegado entre spokes
+AZFWNetworkRule
+| where TimeGenerated > ago(6h)
+| where DestinationPort in (22, 80)
+| summarize Eventos = count() by DestinationPort, Protocol, Action, Policy, RuleCollection, Rule
+| order by DestinationPort asc

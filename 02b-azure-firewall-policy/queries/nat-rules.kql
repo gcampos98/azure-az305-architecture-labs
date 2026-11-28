@@ -1,0 +1,4 @@
+// Conexiones entrantes traducidas por DNAT
+AZFWNatRule
+| where TimeGenerated > ago(6h)
+| summarize Eventos = count() by DestinationPort, TranslatedPort, Policy, RuleCollection, Rule

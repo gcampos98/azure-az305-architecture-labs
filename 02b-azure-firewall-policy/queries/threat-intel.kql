@@ -1,0 +1,4 @@
+// Coincidencias de Threat Intelligence
+AZFWThreatIntel
+| where TimeGenerated > ago(6h)
+| summarize Eventos = count() by Fqdn, Action, ThreatDescription
