@@ -154,13 +154,15 @@ Ejecución del 2026-11-28 con `./scripts/02-test.sh all`. Cada prueba guarda un 
 | Bloque | Qué prueba | Comprobaciones | Resultado observado |
 | :--- | :--- | :---: | :--- |
 | `01-jerarquia.txt` | Herencia y asociación | 8/8 | El firewall usa la hija; la padre no tiene firewalls asociados directamente |
-| `02-enrutamiento.txt` | Rutas, DNS y exposición | 8/8 | La ruta predeterminada apunta al firewall y las VM no tienen IP pública |
+| `02-enrutamiento.txt` | Rutas, DNS y exposición | 8/8 | La ruta predeterminada apunta al firewall, la salida predeterminada de las subredes está deshabilitada y las VM no tienen IP pública |
 | `03-salida-internet.txt` | Reglas de aplicación | 7/7 | La denegación de la padre prevalece; la salida usa la IP pública del firewall |
 | `04-este-oeste.txt` | Reglas de red | 4/4 | TCP 80 permitido y TCP 22 bloqueado, con ambos servicios escuchando |
 | `05-dnat.txt` | DNAT y SNAT | 3/3 | Puerto 80 publicado, 8080 bloqueado; la web ve un origen de `AzureFirewallSubnet` |
 | `06-threat-intel.txt` | Threat Intelligence | 2/2 | Bloqueado aunque existe una regla que lo permite |
 | `07-cambios-de-politica.txt` | Cambios centralizados | 7/7 | Los cambios en la padre y en la hija se aplicaron sin modificar la asociación |
 | `08-logs.txt` | Registros en Log Analytics | 6/6 | Reglas de aplicación, red y NAT, Threat Intelligence y DNS proxy registrados |
+
+> **Cómo leer `02-enrutamiento.txt`:** en las líneas `Salida predeterminada deshabilitada en snet-... | esperado: false | obtenido: false`, el valor corresponde a la propiedad `defaultOutboundAccess` de la subred. `false` significa que el acceso de salida predeterminado de Azure está **deshabilitado**, que es el resultado buscado.
 
 ### Comportamiento observado
 
