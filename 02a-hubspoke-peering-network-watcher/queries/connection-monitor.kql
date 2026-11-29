@@ -1,0 +1,6 @@
+// Resultados del Connection Monitor: correcto, fallo y recuperación
+NWConnectionMonitorTestResult
+| where TimeGenerated > ago(3h)
+| summarize Pruebas = count(), Comprobaciones = sum(ChecksTotal), Fallidas = sum(ChecksFailed)
+    by Intervalo = bin(TimeGenerated, 5m), TestResult, SourceName, DestinationName, DestinationPort
+| order by Intervalo asc
