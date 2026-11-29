@@ -17,7 +17,7 @@ Repositorio de laboratorios prácticos diseñados para validar decisiones de arq
 | **01C** | Continuidad Empresarial y Seguridad | [`01c-keyvault-backup-restore`](./01c-keyvault-backup-restore) | Azure Key Vault, RBAC, backup y restore entre regiones, Log Analytics | Completado |
 | **02A** | Redes e Hibridez | [`02a-hubspoke-peering-network-watcher`](./02a-hubspoke-peering-network-watcher) | Global VNet Peering, NSG, UDR, NAT Gateway, Network Watcher | Completado |
 | **02B** | Redes y Seguridad | [`02b-azure-firewall-policy`](./02b-azure-firewall-policy) | Azure Firewall Standard, Firewall Policy jerárquica, hub-spoke, DNAT, Threat Intelligence | Completado |
-| **02C** | Redes y Seguridad | Próximo | Azure SQL y Storage: Service Endpoints vs. Private Endpoints, DNS privado | Planificado |
+| **02C** | Redes y Seguridad | [`02c-private-endpoints-service-endpoints`](./02c-private-endpoints-service-endpoints) | Azure SQL, Storage, Service Endpoints, Private Link, DNS privado, identidad administrada | Completado |
 | **02D** | Redes y Seguridad | Próximo | Application Gateway con WAF, TLS y enrutamiento por ruta | Planificado |
 | **03** | Integración de Datos | [`03-data-integration-adf-servicebus`](./03-data-integration-adf-servicebus) | Azure Data Factory, ADLS Gen2, Service Bus, Managed Identities | Planificado |
 
@@ -40,7 +40,7 @@ cd 01c-keyvault-backup-restore       # o el laboratorio que quieras ejecutar
 
 ## Estándares de Implementación y Gobernanza
 
-* **Automatización reproducible:** Cada laboratorio implementado separa aprovisionamiento (`01-deploy.sh`), pruebas (`02-test*.sh`) y destrucción ordenada (`03-cleanup.sh`). Las funciones comunes de 01B, 01C, 02A y 02B están en [`shared/`](./shared).
+* **Automatización reproducible:** Cada laboratorio implementado separa aprovisionamiento (`01-deploy.sh`), pruebas (`02-test*.sh`) y destrucción ordenada (`03-cleanup.sh`). Las funciones comunes de 01B, 01C, 02A, 02B y 02C están en [`shared/`](./shared).
 * **Ejecución:** todos los despliegues y pruebas se realizan desde Azure Cloud Shell (Bash).
 * **Calidad:** antes de publicar cambios, [`shared/validate.sh`](./shared/validate.sh) revisa la sintaxis y ejecuta ShellCheck desde Cloud Shell.
 * **Evidencia técnica sanitizada:** Se documentan salidas reales de consola y pruebas funcionales eliminando identificadores sensibles (`Subscription ID`, credenciales y secretos).
